@@ -1,30 +1,24 @@
 /*class Solution {
 public:
     int longestConsecutive(vector<int>& nums) {
-        map<int, int> mp;
-
-        for(int x : nums) {
-            mp[x] = 1;
+        map<int,int>mp;
+        for(int i=0;i<nums.size();i++){
+            mp[nums[i]]++;
         }
-
-        int ans = 0;
-        int curr = 0;
-        int prev = INT_MIN;
-
-        for(auto &p : mp) {
-            int x = p.first;
-
-            if(prev != INT_MIN && x == prev + 1) {
-                curr++;
+        int count=1;
+        int ans=INT_MIN;
+        int prev=INT_MIN;
+        for(auto &e:mp){
+            int x=e.first;
+            if(prev!=INT_MIN&&prev==x-1){
+                count++;
             }
-            else {
-                curr = 1;
+            else{
+                count=1;
             }
-
-            ans = max(ans, curr);
-            prev = x;
+            ans=max(ans,count);
+            prev=x;
         }
-
         return ans;
     }
 };*/
