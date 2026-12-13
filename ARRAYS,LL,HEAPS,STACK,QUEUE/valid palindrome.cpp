@@ -1,20 +1,23 @@
 /*class Solution {
-  public:
-    bool isPalinSent(string &s) {
-        // code here
-        string cleaned;
-        for(char c:s){
-            if(isalnum(c)){
-                cleaned+=tolower(c);
+public:
+    bool isPalindrome(string s) {
+        string ns;
+        for(int i=0;i<s.size();i++){
+            if(isalnum(s[i])){
+                ns.push_back(tolower(s[i]));
             }
         }
-        int n=cleaned.size();
-        int j=n-1;
-        for(int i=0;i<n/2;i++){
-            if(cleaned[i]!=cleaned[j]){
-                return false;
+        int i=0;
+        int j=ns.size()-1;
+        while(i<=j){
+            if(ns[i]==ns[j]){
+                i++;
+                j--;
             }
-            j--;
+            else{
+                return false;
+                break;
+            }
         }
         return true;
     }
