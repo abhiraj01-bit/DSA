@@ -1,59 +1,37 @@
+/*/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
 /*class Solution {
 public:
-
     ListNode* swapPairs(ListNode* head) {
-
-        ListNode* dummy = new ListNode(0);
-
-        dummy->next = head;
-
-        ListNode* prev = dummy;
-
-        while(prev->next != NULL &&
-              prev->next->next != NULL){
-
-            ListNode* first = prev->next;
-
-            ListNode* second = first->next;
-            first->next = second->next;
-
-            second->next = first;
-
-            prev->next = second;
-            prev = first;
-        }
-
-        return dummy->next;
-    }
-};
-BY RECURSION 
-class Solution {
-public:
-    void swap(Node* temp, Node* prev) {
-        if (temp == NULL || temp->next == NULL)
-            return;
-
-        Node* first = temp;
-        Node* second = first->next;
-
-        first->next = second->next;
-        second->next = first;
-        prev->next = second;
-
-        // Recurse for the remaining list
-        swap(first->next, first);
-    }
-
-    Node* pairwiseSwap(Node* head) {
-        if (head == NULL || head->next == NULL)
+        if(head==NULL||head->next==NULL){
             return head;
-
-        Node dummy(0);
-        dummy.next = head;
-
-        swap(head, &dummy);
-
-        return dummy.next;
+        }
+        ListNode* prev=NULL;
+        ListNode* curr=head;
+        ListNode* f=curr->next;
+        head=f;
+        while(f!=NULL){
+            ListNode* n=f->next;
+            if(prev!=NULL){
+                prev->next=f;
+            }
+            f->next=curr;
+            curr->next=n;
+            prev=curr;
+            curr=n;
+            if(curr==NULL||curr->next==NULL){
+                break;
+            }
+            f=curr->next;
+        }
+        return head;
     }
-};
-*/
+};*/
