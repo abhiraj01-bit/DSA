@@ -1,48 +1,30 @@
 /*class Solution {
 public:
-int dfs(int &count,int x,int y,vector<vector<int>>& grid,vector<vector<bool>>&vis){
-    vis[x][y]=true;
-    count++;
-    if(isvalid(x-1,y,grid,vis)){
-        dfs(count,x-1,y,grid,vis);
+void dfs(int x,int y,int n,int m,int &count,vector<vector<int>>&grid,vector<vector<int>>&vis){
+    vis[x][y] = 1;
+    int dx[]={0,1,0,-1};
+    int dy[]={1,0,-1,0};
+    for(int i=0;i<4;i++){
+        int nx=x+dx[i];
+        int ny=y+dy[i];
+        if(nx>=0&&nx<n&&ny>=0&&ny<m&&vis[nx][ny]==0&&grid[nx][ny]==1){
+            count++;
+            dfs(nx,ny,n,m,count,grid,vis);
+        }
     }
-    if(isvalid(x+1,y,grid,vis)){
-        dfs(count,x+1,y,grid,vis);
-    }
-    if(isvalid(x,y+1,grid,vis)){
-        dfs(count,x,y+1,grid,vis);
-    }
-    if(isvalid(x,y-1,grid,vis)){
-        dfs(count,x,y-1,grid,vis);
-    }
-    return count;
-}
-bool isvalid(int nx,int ny,vector<vector<int>>& grid,vector<vector<bool>>&vis){
-    int n= grid.size();
-    int m=grid[0].size();
-    if(nx<0||nx>=n||ny<0||ny>=m||vis[nx][ny]){
-        return false;
-    }
-    return true;
 }
     int maxAreaOfIsland(vector<vector<int>>& grid) {
-        int n= grid.size();
+        int n=grid.size();
         int m=grid[0].size();
-        vector<vector<bool>>vis(n,vector<bool>(m,false));
-        for(int i=0;i<n;i++){
-            for(int j=0;j<m;j++){
-                if(grid[i][j]==0){
-                    vis[i][j]=true;
-                }
-            }
-        }
+        int count=1;
         int ans=0;
+        vector<vector<int>>vis(n,vector<int>(m,0));
         for(int i=0;i<n;i++){
             for(int j=0;j<m;j++){
-                if(grid[i][j]==1&&!vis[i][j]){
-                    int count=0;
-                    dfs(count,i,j,grid,vis);
-                    ans=max(count,ans);
+                if(!vis[i][j]&&grid[i][j]==1){
+                    dfs(i,j,n,m,count,grid,vis);
+                    ans=max(ans,count);
+                    count=1;
                 }
             }
         }
